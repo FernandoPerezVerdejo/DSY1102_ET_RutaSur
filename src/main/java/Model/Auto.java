@@ -2,16 +2,21 @@ package Model;
 
 public class Auto extends Vehiculo {
     private int cantidad_Puertas;
-    private  boolean tiene_Remolque;
+    private boolean tiene_Remolque;
+    private String patente;
 
-    protected Auto(String marca, String modelo, int anio) {
+    public Auto(String marca, String modelo, int anio, int cantidad_Puertas, boolean tiene_Remolque, String patente) {
         super(marca, modelo, anio);
+        this.cantidad_Puertas = cantidad_Puertas;
+        this.tiene_Remolque = tiene_Remolque;
+        this.patente = patente;
     }
 
-    public Auto(int id, String marca, String modelo, int anio, int cantidad_Puertas, boolean tiene_Remolque) {
+    public Auto(int id, String marca, String modelo, int anio, int cantidad_Puertas, boolean tiene_Remolque, String patente) {
         super(id, marca, modelo, anio);
         this.cantidad_Puertas = cantidad_Puertas;
         this.tiene_Remolque = tiene_Remolque;
+        this.patente = patente;
     }
 
     public int getCostoBase(){
@@ -23,7 +28,21 @@ public class Auto extends Vehiculo {
     }
 
     public void setCantidad_Puertas(int cantidad_Puertas) {
-        this.cantidad_Puertas = cantidad_Puertas;
+        if (cantidad_Puertas >= 2){
+            this.cantidad_Puertas = cantidad_Puertas;
+        }else{
+            throw new IllegalArgumentException("La cantidad de puertas debe ser mayor o igual a 2");
+        }
+
+    }
+
+    public String getPatente() {
+        return patente;
+    }
+
+    public void setPatente(String patente) {
+        // Validar patente
+        this.patente = patente;
     }
 
     public boolean isTiene_Remolque() {

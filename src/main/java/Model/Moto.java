@@ -3,17 +3,20 @@ package Model;
 public class Moto extends Vehiculo{
     private boolean tiene_Equpaje;
     private int cilindros;
+    private String patente;
 
-    public Moto(String marca, String modelo, int anio, boolean tiene_Equpaje, int cilindros) {
+    public Moto(String marca, String modelo, int anio, boolean tiene_Equpaje, int cilindros,String patente) {
         super(marca, modelo, anio);
         this.tiene_Equpaje = tiene_Equpaje;
         this.cilindros = cilindros;
+        this.patente = patente;
     }
 
-    public Moto(int id, String marca, String modelo, int anio, boolean tiene_Equpaje, int cilindros) {
+    public Moto(int id, String marca, String modelo, int anio, boolean tiene_Equpaje, int cilindros,String patente) {
         super(id, marca, modelo, anio);
         this.tiene_Equpaje = tiene_Equpaje;
         this.cilindros = cilindros;
+        this.patente = patente;
     }
 
     public boolean isTiene_Equpaje() {
@@ -34,6 +37,14 @@ public class Moto extends Vehiculo{
         }else {
             throw new IllegalArgumentException("La cantidad de cc debe ser mayor o igual a 50");
         }
+    }
+
+    public String getPatente() {
+        return patente;
+    }
+
+    public void setPatente(String patente) {
+        this.patente = patente;
     }
 
     public int getCostoBase(){

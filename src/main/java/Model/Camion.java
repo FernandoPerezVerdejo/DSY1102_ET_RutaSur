@@ -2,18 +2,21 @@ package Model;
 
 public class Camion extends Vehiculo{
     private int cantidad_Ejes;
-    private  String rubro;
+    private String rubro;
+    private String patente;
 
-    public Camion(String marca, String modelo, int anio, int cantidad_Ejes, String rubro) {
+    public Camion(String marca, String modelo, int anio, int cantidad_Ejes, String rubro,String patente) {
         super(marca, modelo, anio);
         this.cantidad_Ejes = cantidad_Ejes;
         this.rubro = rubro;
+        this.patente=patente;
     }
 
-    public Camion(int id, String marca, String modelo, int anio, int cantidad_Ejes, String rubro) {
+    public Camion(int id, String marca, String modelo, int anio, int cantidad_Ejes, String rubro,String patente) {
         super(id, marca, modelo, anio);
         this.cantidad_Ejes = cantidad_Ejes;
         this.rubro = rubro;
+        this.patente=patente;
     }
 
     public int getCantidad_Ejes() {
@@ -34,6 +37,15 @@ public class Camion extends Vehiculo{
 
     public void setRubro(String rubro) {
         this.rubro = rubro;
+    }
+
+    public String getPatente() {
+        return patente;
+    }
+
+    public void setPatente(String patente) {
+        // Validar patente
+        this.patente = patente;
     }
 
     public int getCostoBase(){
