@@ -42,14 +42,14 @@
             <children>
                <Label text="Rut" GridPane.columnIndex="0" GridPane.rowIndex="0" />
                <Label text="DV" GridPane.columnIndex="0" GridPane.rowIndex="1" />
-               <TextField fx:id="txtCodigo2" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+               <TextField fx:id="txtDV" GridPane.columnIndex="1" GridPane.rowIndex="1" />
                <Label text="Nombre" GridPane.columnIndex="0" GridPane.rowIndex="2" />
-               <TextField fx:id="txtHorasUso1" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+               <TextField fx:id="txtNombre" GridPane.columnIndex="1" GridPane.rowIndex="2" />
                <Label text="Apellido" GridPane.columnIndex="0" GridPane.rowIndex="3" />
-               <TextField fx:id="txtPotencia1" prefHeight="31.0" prefWidth="212.0" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+               <TextField fx:id="txtApellido" prefHeight="31.0" prefWidth="212.0" GridPane.columnIndex="1" GridPane.rowIndex="3" />
                <Label text="Teléfono" GridPane.rowIndex="4" />
-               <TextField fx:id="txtPotencia11" prefHeight="10.0" prefWidth="212.0" GridPane.columnIndex="1" GridPane.rowIndex="4" />
-               <TextField fx:id="txtCodigo21" prefHeight="8.0" prefWidth="186.0" GridPane.columnIndex="1" />
+               <TextField fx:id="txtTel" prefHeight="10.0" prefWidth="212.0" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+               <TextField fx:id="txtRut" prefHeight="8.0" prefWidth="186.0" GridPane.columnIndex="1" />
             </children>
          </GridPane>
             <GridPane hgap="10" vgap="8">
@@ -60,13 +60,13 @@
                 <Label text="Tipo" GridPane.columnIndex="0" GridPane.rowIndex="0" />
                 <ComboBox fx:id="cbTipo" maxWidth="Infinity" promptText="Seleccione" GridPane.columnIndex="1" GridPane.rowIndex="0" />
                 <Label text="Patente" GridPane.columnIndex="0" GridPane.rowIndex="1" />
-                <TextField fx:id="txtCodigo" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                <TextField fx:id="txtPatente" GridPane.columnIndex="1" GridPane.rowIndex="1" />
                 <Label text="Marca" GridPane.columnIndex="0" GridPane.rowIndex="2" />
-                <TextField fx:id="txtHorasUso" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                <TextField fx:id="txtMarca" GridPane.columnIndex="1" GridPane.rowIndex="2" />
                 <Label text="Modelo" GridPane.columnIndex="0" GridPane.rowIndex="3" />
-                <TextField fx:id="txtPotencia" prefHeight="31.0" prefWidth="212.0" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                <TextField fx:id="txtModelo" prefHeight="31.0" prefWidth="212.0" GridPane.columnIndex="1" GridPane.rowIndex="3" />
             <Label text="Año Fabricación" GridPane.rowIndex="4" />
-            <TextField fx:id="txtPotencia1" prefHeight="10.0" prefWidth="212.0" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+            <TextField fx:id="txtAnio" prefHeight="10.0" prefWidth="212.0" GridPane.columnIndex="1" GridPane.rowIndex="4" />
             <rowConstraints>
                <RowConstraints />
                <RowConstraints />
@@ -84,12 +84,14 @@
                     <ColumnConstraints hgrow="ALWAYS" />
                 </columnConstraints>
                 <Label text="N° de Puertas" GridPane.columnIndex="0" GridPane.rowIndex="0" />
-                <TextField fx:id="txtPesoToneladas" prefHeight="27.0" prefWidth="174.0" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                <TextField fx:id="txtPuertas" prefHeight="27.0" prefWidth="174.0" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+               <CheckBox fx:id="chkRemolque" text="Tiene Remolque" GridPane.rowIndex="1" />
             <rowConstraints>
                <RowConstraints />
+               <RowConstraints />
+               <RowConstraints minHeight="10.0" prefHeight="30.0" />
             </rowConstraints>
             </GridPane>
-            <CheckBox fx:id="chkMantencionAlDia" text="Tiene Remolque" />
 
             <Separator />
             <Label text="Camión" />
@@ -99,8 +101,8 @@
                     <ColumnConstraints hgrow="ALWAYS" />
                 </columnConstraints>
                 <Label text="Cantidad de ejes" GridPane.columnIndex="0" GridPane.rowIndex="0" />
-                <TextField fx:id="txtCapacidadBalde" GridPane.columnIndex="1" GridPane.rowIndex="0" />
-            <ComboBox fx:id="cbTipo1" maxWidth="Infinity" promptText="Seleccione" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                <TextField fx:id="txtEjes" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+            <ComboBox fx:id="cbRubro" maxWidth="Infinity" promptText="Seleccione" GridPane.columnIndex="1" GridPane.rowIndex="1" />
             <Label text="Tipo de Rubro" GridPane.rowIndex="1" />
             <rowConstraints>
                <RowConstraints />
@@ -122,8 +124,8 @@
             <children>
                <Label text="Moto" />
                <Label text="Cantidad de CC" GridPane.rowIndex="1" />
-               <TextField fx:id="txtCodigo1" GridPane.columnIndex="1" GridPane.rowIndex="1" />
-               <CheckBox fx:id="chkMantencionAlDia1" text="Tiene Remolque" GridPane.rowIndex="2" />
+               <TextField fx:id="txtCC" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+               <CheckBox fx:id="chkEquipaje" text="Tiene Equipaje" GridPane.rowIndex="2" />
             </children>
          </GridPane>
             <HBox prefHeight="13.0" prefWidth="340.0" spacing="8">
@@ -134,7 +136,7 @@
 
         <!-- Tabla -->
         <VBox prefHeight="696.0" prefWidth="993.0" spacing="8" HBox.hgrow="ALWAYS">
-            <TableView fx:id="tabla" prefHeight="619.0" prefWidth="954.0" VBox.vgrow="ALWAYS">
+            <TableView fx:id="Tabla" prefHeight="619.0" prefWidth="954.0" VBox.vgrow="ALWAYS">
                 <columns>
                     <TableColumn fx:id="colId" prefWidth="40" text="ID" />
                     <TableColumn fx:id="colTipo" prefWidth="163" text="Tipo" />
