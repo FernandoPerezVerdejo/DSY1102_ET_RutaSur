@@ -5,18 +5,21 @@ public abstract class Vehiculo {
     private String marca;
     private String modelo;
     private int anio;
+    private String patente;
 
-    protected Vehiculo(String marca, String modelo, int anio) {
+    protected Vehiculo(String marca, String modelo, int anio,String patente) {
         setMarca(marca);
         setModelo(modelo);
         setAnio(anio);
+        setPatente(patente);
     }
 
-    protected Vehiculo(int id, String marca, String modelo, int anio) {
+    protected Vehiculo(int id, String marca, String modelo, int anio,String patente) {
         setId(id);
         setMarca(marca);
         setModelo(modelo);
         setAnio(anio);
+        setPatente(patente);
     }
 
 
@@ -46,6 +49,14 @@ public abstract class Vehiculo {
         return modelo;
     }
 
+    public String getPatente() {
+        return patente;
+    }
+
+    public void setPatente(String patente) {
+        this.patente = patente;
+    }
+
     public void setModelo(String modelo) {
         if(modelo == null || modelo.isBlank()){
             throw new IllegalArgumentException("El Modelo no puede estar vacía.");
@@ -67,7 +78,8 @@ public abstract class Vehiculo {
     }
 
     public abstract String getTipo();
-    public abstract int calcularPeaje();
+    public abstract int getCostoBase();
+    public abstract double calcularPeaje();
 
 }
 

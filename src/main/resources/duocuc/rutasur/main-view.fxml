@@ -15,7 +15,7 @@
 <?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox prefHeight="796.0" prefWidth="1302.0" spacing="12" style="-fx-font-size: 13px;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="duocuc.rutasur.controller.MainController">
+<VBox prefHeight="774.0" prefWidth="1302.0" spacing="12" style="-fx-font-size: 13px;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="duocuc.rutasur.controller.MainController">
     <padding>
         <Insets bottom="16" left="16" right="16" top="16" />
     </padding>
@@ -25,9 +25,9 @@
     <HBox prefHeight="670.0" prefWidth="1320.0" spacing="16" VBox.vgrow="ALWAYS">
 
         <!-- Formulario -->
-        <VBox minWidth="291.0" prefHeight="753.0" prefWidth="291.0" spacing="10">
+        <VBox minWidth="291.0" prefHeight="740.0" prefWidth="291.0" spacing="10">
             <Label style="-fx-font-weight: bold;" text="Datos generales" />
-         <GridPane hgap="10" vgap="8">
+         <GridPane hgap="10" prefHeight="96.0" prefWidth="291.0" vgap="8">
             <columnConstraints>
                <ColumnConstraints minWidth="118" />
                <ColumnConstraints hgrow="ALWAYS" />
@@ -49,10 +49,10 @@
                <TextField fx:id="txtApellido" prefHeight="31.0" prefWidth="212.0" GridPane.columnIndex="1" GridPane.rowIndex="3" />
                <Label text="Teléfono" GridPane.rowIndex="4" />
                <TextField fx:id="txtTel" prefHeight="10.0" prefWidth="212.0" GridPane.columnIndex="1" GridPane.rowIndex="4" />
-               <TextField fx:id="txtRut" prefHeight="8.0" prefWidth="186.0" GridPane.columnIndex="1" />
+               <TextField fx:id="txtRut" prefHeight="0.0" prefWidth="43.0" GridPane.columnIndex="1" />
             </children>
          </GridPane>
-            <GridPane hgap="10" vgap="8">
+            <GridPane hgap="10" prefHeight="132.0" prefWidth="291.0" vgap="8">
                 <columnConstraints>
                     <ColumnConstraints minWidth="118" />
                     <ColumnConstraints hgrow="ALWAYS" />
@@ -60,11 +60,11 @@
                 <Label text="Tipo" GridPane.columnIndex="0" GridPane.rowIndex="0" />
                 <ComboBox fx:id="cbTipo" maxWidth="Infinity" promptText="Seleccione" GridPane.columnIndex="1" GridPane.rowIndex="0" />
                 <Label text="Patente" GridPane.columnIndex="0" GridPane.rowIndex="1" />
-                <TextField fx:id="txtPatente" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                <TextField fx:id="txtPatente" prefHeight="0.0" prefWidth="163.0" GridPane.columnIndex="1" GridPane.rowIndex="1" />
                 <Label text="Marca" GridPane.columnIndex="0" GridPane.rowIndex="2" />
                 <TextField fx:id="txtMarca" GridPane.columnIndex="1" GridPane.rowIndex="2" />
                 <Label text="Modelo" GridPane.columnIndex="0" GridPane.rowIndex="3" />
-                <TextField fx:id="txtModelo" prefHeight="31.0" prefWidth="212.0" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                <TextField fx:id="txtModelo" prefHeight="0.0" prefWidth="163.0" GridPane.columnIndex="1" GridPane.rowIndex="3" />
             <Label text="Año Fabricación" GridPane.rowIndex="4" />
             <TextField fx:id="txtAnio" prefHeight="10.0" prefWidth="212.0" GridPane.columnIndex="1" GridPane.rowIndex="4" />
             <rowConstraints>
@@ -76,9 +76,9 @@
             </rowConstraints>
             </GridPane>
 
-            <Separator prefHeight="2.0" prefWidth="340.0" />
+            <Separator prefHeight="5.0" prefWidth="291.0" />
             <Label text="Auto" />
-            <GridPane hgap="10" vgap="8">
+            <GridPane hgap="10" prefHeight="0.0" prefWidth="291.0" vgap="8">
                 <columnConstraints>
                     <ColumnConstraints minWidth="118" />
                     <ColumnConstraints hgrow="ALWAYS" />
@@ -86,16 +86,16 @@
                 <Label text="N° de Puertas" GridPane.columnIndex="0" GridPane.rowIndex="0" />
                 <TextField fx:id="txtPuertas" prefHeight="27.0" prefWidth="174.0" GridPane.columnIndex="1" GridPane.rowIndex="0" />
                <CheckBox fx:id="chkRemolque" text="Tiene Remolque" GridPane.rowIndex="1" />
+            <CheckBox mnemonicParsing="false" text="Tiene TAG" GridPane.columnIndex="1" GridPane.rowIndex="1" />
             <rowConstraints>
                <RowConstraints />
                <RowConstraints />
-               <RowConstraints minHeight="10.0" prefHeight="30.0" />
             </rowConstraints>
             </GridPane>
 
-            <Separator />
+            <Separator prefHeight="0.0" prefWidth="291.0" />
             <Label text="Camión" />
-            <GridPane hgap="10" vgap="8">
+            <GridPane hgap="10" prefHeight="68.0" prefWidth="291.0" vgap="8">
                 <columnConstraints>
                     <ColumnConstraints minWidth="118" />
                     <ColumnConstraints hgrow="ALWAYS" />
@@ -104,13 +104,16 @@
                 <TextField fx:id="txtEjes" GridPane.columnIndex="1" GridPane.rowIndex="0" />
             <ComboBox fx:id="cbRubro" maxWidth="Infinity" promptText="Seleccione" GridPane.columnIndex="1" GridPane.rowIndex="1" />
             <Label text="Tipo de Rubro" GridPane.rowIndex="1" />
+            <CheckBox mnemonicParsing="false" text="Tiene TAG" GridPane.rowIndex="2" />
             <rowConstraints>
                <RowConstraints />
+               <RowConstraints minHeight="10.0" prefHeight="30.0" />
                <RowConstraints minHeight="10.0" prefHeight="30.0" />
             </rowConstraints>
             </GridPane>
 
             <Separator prefHeight="0.0" prefWidth="314.0" />
+         <Label text="Moto" />
          <GridPane>
             <columnConstraints>
                <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" />
@@ -119,13 +122,12 @@
             <rowConstraints>
                <RowConstraints minHeight="10.0" vgrow="SOMETIMES" />
                <RowConstraints minHeight="10.0" vgrow="SOMETIMES" />
-               <RowConstraints minHeight="10.0" vgrow="SOMETIMES" />
             </rowConstraints>
             <children>
-               <Label text="Moto" />
-               <Label text="Cantidad de CC" GridPane.rowIndex="1" />
-               <TextField fx:id="txtCC" GridPane.columnIndex="1" GridPane.rowIndex="1" />
-               <CheckBox fx:id="chkEquipaje" text="Tiene Equipaje" GridPane.rowIndex="2" />
+               <Label text="Cantidad de CC" />
+               <TextField fx:id="txtCC" prefHeight="8.0" prefWidth="141.0" GridPane.columnIndex="1" />
+               <CheckBox fx:id="chkEquipaje" text="Tiene Equipaje" GridPane.rowIndex="1" />
+               <CheckBox mnemonicParsing="false" text="Tiene TAG" GridPane.columnIndex="1" GridPane.rowIndex="1" />
             </children>
          </GridPane>
             <HBox prefHeight="13.0" prefWidth="340.0" spacing="8">
@@ -135,27 +137,27 @@
         </VBox>
 
         <!-- Tabla -->
-        <VBox prefHeight="696.0" prefWidth="993.0" spacing="8" HBox.hgrow="ALWAYS">
+        <VBox prefHeight="721.0" prefWidth="963.0" spacing="8" HBox.hgrow="ALWAYS">
             <TableView fx:id="Tabla" prefHeight="619.0" prefWidth="954.0" VBox.vgrow="ALWAYS">
                 <columns>
                     <TableColumn fx:id="colId" prefWidth="40" text="ID" />
                     <TableColumn fx:id="colTipo" prefWidth="163" text="Tipo" />
-                    <TableColumn fx:id="colCodigo" prefWidth="94" text="Patente" />
-                    <TableColumn fx:id="colHorasUso" prefWidth="129" text="Marca" />
-                    <TableColumn fx:id="colPotencia" prefWidth="137" text="Modelo" />
-                    <TableColumn fx:id="colCosto" prefWidth="115.0" text="Año Fabricación" />
-               <TableColumn fx:id="colCosto12" prefWidth="101.0" text="Costo Base" />
-               <TableColumn fx:id="colCosto1" prefWidth="104.0" text="Costo Total" />
-               <TableColumn fx:id="colCosto11" prefWidth="79.0" text="TAG" />
+                    <TableColumn fx:id="colPatente" prefWidth="94" text="Patente" />
+                    <TableColumn fx:id="colMarca" prefWidth="129" text="Marca" />
+                    <TableColumn fx:id="colModelo" prefWidth="137" text="Modelo" />
+                    <TableColumn fx:id="colAnio" prefWidth="115.0" text="Año Fabricación" />
+               <TableColumn fx:id="colCostoBase" prefWidth="101.0" text="Costo Base" />
+               <TableColumn fx:id="colCostoTotal" prefWidth="104.0" text="Costo Total" />
+               <TableColumn fx:id="colTag" prefWidth="79.0" text="TAG" />
                 </columns>
             </TableView>
             <HBox prefHeight="0.0" prefWidth="964.0" spacing="8">
                 <Button text="Editar" />
                 <Button text="Eliminar" />
+         
+             <!-- Área de mensajes -->
+             <Label fx:id="lblMensaje" maxWidth="Infinity" minHeight="0.0" prefHeight="27.0" prefWidth="614.0" wrapText="true" />
             </HBox>
         </VBox>
     </HBox>
-
-    <!-- Área de mensajes -->
-    <Label fx:id="lblMensaje" maxWidth="Infinity" minHeight="0.0" prefHeight="27.0" prefWidth="1320.0" wrapText="true" />
 </VBox>

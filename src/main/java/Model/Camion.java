@@ -3,20 +3,17 @@ package Model;
 public class Camion extends Vehiculo{
     private int cantidad_Ejes;
     private String rubro;
-    private String patente;
 
-    public Camion(String marca, String modelo, int anio, int cantidad_Ejes, String rubro,String patente) {
-        super(marca, modelo, anio);
+    public Camion(String marca, String modelo, int anio, String patente, int cantidad_Ejes, String rubro) {
+        super(marca, modelo, anio, patente);
         this.cantidad_Ejes = cantidad_Ejes;
         this.rubro = rubro;
-        this.patente=patente;
     }
 
-    public Camion(int id, String marca, String modelo, int anio, int cantidad_Ejes, String rubro,String patente) {
-        super(id, marca, modelo, anio);
+    public Camion(int id, String marca, String modelo, int anio, String patente, int cantidad_Ejes, String rubro) {
+        super(id, marca, modelo, anio, patente);
         this.cantidad_Ejes = cantidad_Ejes;
         this.rubro = rubro;
-        this.patente=patente;
     }
 
     public int getCantidad_Ejes() {
@@ -39,19 +36,10 @@ public class Camion extends Vehiculo{
         this.rubro = rubro;
     }
 
-    public String getPatente() {
-        return patente;
-    }
-
-    public void setPatente(String patente) {
-        // Validar patente
-        this.patente = patente;
-    }
-
+    @Override
     public int getCostoBase(){
         return 7000;
     }
-
 
     @Override
     public String getTipo() {
@@ -59,12 +47,12 @@ public class Camion extends Vehiculo{
     }
 
     @Override
-    public int calcularPeaje(){
+    public double calcularPeaje(){
         int total=getCostoBase();
         total+=(300* cantidad_Ejes);
-        if (rubro.equals("Agricola")){
+        if (rubro.equals("Agrícola")){
             total+=1000;
-        } else if (rubro.equals("Construccion")){
+        } else if (rubro.equals("Construcción")){
             total+=2000;
         }
         return total;

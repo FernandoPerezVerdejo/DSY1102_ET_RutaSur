@@ -2,6 +2,11 @@ package duocuc.rutasur.controller;
 
 import Model.Vehiculo;
 import duocuc.rutasur.repository.VehiculosRepository;
+import javafx.beans.property.SimpleBooleanProperty;
+import javafx.beans.property.SimpleIntegerProperty;
+import javafx.beans.property.SimpleObjectProperty;
+import javafx.beans.property.SimpleStringProperty;
+import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 
@@ -28,5 +33,29 @@ public class MainController {
     @FXML private TableView<Vehiculo> Tabla;
     @FXML private TableColumn<Vehiculo,Integer> colId;
     @FXML private TableColumn<Vehiculo,String> colTipo;
-    
+    @FXML private TableColumn<Vehiculo,String> colPatente;
+    @FXML private TableColumn<Vehiculo,String> colMarca;
+    @FXML private TableColumn<Vehiculo,String> colModelo;
+    @FXML private TableColumn<Vehiculo,Integer> colAnio;
+    @FXML private TableColumn<Vehiculo,Integer> colCostoBase;
+    @FXML private TableColumn<Vehiculo,Double> colCostoTotal;
+    @FXML private TableColumn<Vehiculo,String> colTag;
+
+    @FXML private Label lblMensaje;
+
+    @FXML private void initialize(){
+        cbTipo.setItems(FXCollections.observableArrayList("Moto", "Auto", "Camión"));
+        cbRubro.setItems(FXCollections.observableArrayList("Agrícola","Construcción"));
+
+        colId.setCellValueFactory(v -> new SimpleObjectProperty<>(v.getValue().getId()));
+        colTipo.setCellValueFactory(v -> new SimpleStringProperty(v.getValue().getTipo()));
+        colPatente.setCellValueFactory(v -> new SimpleStringProperty(v.getValue().getPatente()));
+        colMarca.setCellValueFactory(v -> new SimpleStringProperty(v.getValue().getMarca()));
+        colModelo.setCellValueFactory(v -> new SimpleStringProperty(v.getValue().getModelo()));
+        colAnio.setCellValueFactory(v -> new SimpleObjectProperty<>(v.getValue().getAnio()));
+        colCostoBase.setCellValueFactory(v -> new SimpleObjectProperty<>(v.getValue().getCostoBase()));
+        colCostoTotal.setCellValueFactory(v -> new SimpleObjectProperty<>(v.getValue().calcularPeaje()));
+        //colTag.setCellValueFactory(v -> new SimpleBooleanProperty(v.getValue().));
+    }
+
 }

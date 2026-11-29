@@ -3,24 +3,17 @@ package Model;
 public class Auto extends Vehiculo {
     private int cantidad_Puertas;
     private boolean tiene_Remolque;
-    private String patente;
 
-    public Auto(String marca, String modelo, int anio, int cantidad_Puertas, boolean tiene_Remolque, String patente) {
-        super(marca, modelo, anio);
+    public Auto(String marca, String modelo, int anio, String patente, int cantidad_Puertas, boolean tiene_Remolque) {
+        super(marca, modelo, anio, patente);
         this.cantidad_Puertas = cantidad_Puertas;
         this.tiene_Remolque = tiene_Remolque;
-        this.patente = patente;
     }
 
-    public Auto(int id, String marca, String modelo, int anio, int cantidad_Puertas, boolean tiene_Remolque, String patente) {
-        super(id, marca, modelo, anio);
+    public Auto(int id, String marca, String modelo, int anio, String patente, int cantidad_Puertas, boolean tiene_Remolque) {
+        super(id, marca, modelo, anio, patente);
         this.cantidad_Puertas = cantidad_Puertas;
         this.tiene_Remolque = tiene_Remolque;
-        this.patente = patente;
-    }
-
-    public int getCostoBase(){
-        return 2700;
     }
 
     public int getCantidad_Puertas() {
@@ -36,15 +29,6 @@ public class Auto extends Vehiculo {
 
     }
 
-    public String getPatente() {
-        return patente;
-    }
-
-    public void setPatente(String patente) {
-        // Validar patente
-        this.patente = patente;
-    }
-
     public boolean isTiene_Remolque() {
         return tiene_Remolque;
     }
@@ -54,12 +38,17 @@ public class Auto extends Vehiculo {
     }
 
     @Override
+    public int getCostoBase(){
+        return 2700;
+    }
+
+    @Override
     public String getTipo() {
         return "Auto";
     }
 
     @Override
-    public int calcularPeaje(){
+    public double calcularPeaje(){
         int total=getCostoBase();
         total+=(100*cantidad_Puertas);
         if (tiene_Remolque){

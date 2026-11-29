@@ -3,20 +3,17 @@ package Model;
 public class Moto extends Vehiculo{
     private boolean tiene_Equpaje;
     private int cilindros;
-    private String patente;
 
-    public Moto(String marca, String modelo, int anio, boolean tiene_Equpaje, int cilindros,String patente) {
-        super(marca, modelo, anio);
+    public Moto(String marca, String modelo, int anio, String patente, boolean tiene_Equpaje, int cilindros) {
+        super(marca, modelo, anio, patente);
         this.tiene_Equpaje = tiene_Equpaje;
         this.cilindros = cilindros;
-        this.patente = patente;
     }
 
-    public Moto(int id, String marca, String modelo, int anio, boolean tiene_Equpaje, int cilindros,String patente) {
-        super(id, marca, modelo, anio);
+    public Moto(int id, String marca, String modelo, int anio,String patente, boolean tiene_Equpaje, int cilindros) {
+        super(id, marca, modelo, anio, patente);
         this.tiene_Equpaje = tiene_Equpaje;
         this.cilindros = cilindros;
-        this.patente = patente;
     }
 
     public boolean isTiene_Equpaje() {
@@ -39,14 +36,7 @@ public class Moto extends Vehiculo{
         }
     }
 
-    public String getPatente() {
-        return patente;
-    }
-
-    public void setPatente(String patente) {
-        this.patente = patente;
-    }
-
+    @Override
     public int getCostoBase(){
         return 800;
     }
@@ -57,7 +47,7 @@ public class Moto extends Vehiculo{
     }
 
     @Override
-    public int calcularPeaje(){
+    public double calcularPeaje(){
         int total=getCostoBase();
         if (tiene_Equpaje){
             total+=1100;
