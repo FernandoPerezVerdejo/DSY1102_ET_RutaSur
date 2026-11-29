@@ -29,7 +29,11 @@ public class Moto extends Vehiculo{
     }
 
     public void setCilindros(int cilindros) {
-        this.cilindros = cilindros;
+        if (cilindros >= 50){
+            this.cilindros = cilindros;
+        }else {
+            throw new IllegalArgumentException("La cantidad de cc debe ser mayor o igual a 50");
+        }
     }
 
     public int getCostoBase(){

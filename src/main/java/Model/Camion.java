@@ -21,7 +21,11 @@ public class Camion extends Vehiculo{
     }
 
     public void setCantidad_Ejes(int cantidad_Ejes) {
-        this.cantidad_Ejes = cantidad_Ejes;
+        if(cantidad_Ejes >= 2){
+            this.cantidad_Ejes = cantidad_Ejes;
+        }else {
+            throw new IllegalArgumentException("La cantidad de ejes debe ser mayor o igual a 2");
+        }
     }
 
     public String getRubro() {
