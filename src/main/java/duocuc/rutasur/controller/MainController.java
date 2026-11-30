@@ -11,6 +11,8 @@ import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.layout.GridPane;
 
+import java.sql.SQLException;
+
 public class MainController {
     private final VehiculosRepository repo = new VehiculosRepository();
 
@@ -103,7 +105,7 @@ public class MainController {
                 Vehiculo vehiculo = new Auto(marca,modelo,anio,patente,conductor,puertas,remolque);
                 vehiculo.activarTag(chkTag.isSelected());
                 System.out.println(vehiculo);
-                //repo.guardar(); guardar en la Base de datos
+                repo.guardar(conductor,vehiculo);
 
             } else if (tipo.equals("Moto")) {
                 boolean equipaje = chkEquipaje.isSelected();
@@ -111,7 +113,7 @@ public class MainController {
                 Vehiculo vehiculo = new Moto(marca,modelo,anio,patente,conductor,equipaje,cc);
                 vehiculo.activarTag(chkTag.isSelected());
                 System.out.println(vehiculo);
-                //repo.guardar(); guardar en la Base de datos
+                repo.guardar(conductor,vehiculo);
 
             }else if (tipo.equals("Camión")){
                 int ejes = Integer.parseInt(txtEjes.getText().trim());
@@ -119,7 +121,7 @@ public class MainController {
                 Vehiculo vehiculo = new Camion(marca,modelo,anio,patente,conductor,ejes,rubro);
                 vehiculo.activarTag(chkTag.isSelected());
                 System.out.println(vehiculo);
-                //repo.guardar(); guardar en la Base de datos
+                repo.guardar(conductor,vehiculo);
 
             }else {
                 throw new IllegalArgumentException("Tipo de vehículo no válido");
@@ -133,6 +135,8 @@ public class MainController {
             mostrarMensaje("Rut, Télefono, Año Fabricación, Puertas, Ejes y CAC deben ser números enteros.",true);
         } catch (IllegalArgumentException e){ //Segundo catch para las validaciones de los textfields
             mostrarMensaje(e.getMessage(),true);
+        } catch (SQLException e){
+            mostrarMensaje("Error de la base de datos: "+e.getMessage(),true);
         }
     }
 
