@@ -4,8 +4,8 @@ public class Auto extends Vehiculo {
     private int cantidad_Puertas;
     private boolean tiene_Remolque;
 
-    public Auto(String marca, String modelo, int anio, String patente, int cantidad_Puertas, boolean tiene_Remolque) {
-        super(marca, modelo, anio, patente);
+    public Auto(String marca, String modelo, int anio, String patente, Conductor conductor, int cantidad_Puertas, boolean tiene_Remolque) {
+        super(marca, modelo, anio, patente, conductor);
         this.cantidad_Puertas = cantidad_Puertas;
         this.tiene_Remolque = tiene_Remolque;
     }

@@ -29,8 +29,9 @@ public class MainController {
     @FXML private ComboBox<String> cbRubro;
     @FXML private TextField txtCC;
     @FXML private CheckBox chkEquipaje;
+    @FXML private CheckBox chkTag;
 
-    @FXML private TableView<Vehiculo> Tabla;
+    @FXML private TableView<Vehiculo> tabla;
     @FXML private TableColumn<Vehiculo,Integer> colId;
     @FXML private TableColumn<Vehiculo,String> colTipo;
     @FXML private TableColumn<Vehiculo,String> colPatente;
@@ -55,7 +56,38 @@ public class MainController {
         colAnio.setCellValueFactory(v -> new SimpleObjectProperty<>(v.getValue().getAnio()));
         colCostoBase.setCellValueFactory(v -> new SimpleObjectProperty<>(v.getValue().getCostoBase()));
         colCostoTotal.setCellValueFactory(v -> new SimpleObjectProperty<>(v.getValue().calcularPeaje()));
-        //colTag.setCellValueFactory(v -> new SimpleBooleanProperty(v.getValue().));
+        colTag.setCellValueFactory(v -> new SimpleStringProperty(v.getValue().tieneTag() ? "Si":"No"));
+
+        limpiar();
+        //cargarTabla();
+
+    }
+
+    @FXML private void limpiar(){
+        cbTipo.setDisable(false);
+        cbTipo.setValue(null);
+
+        cbRubro.setDisable(false);
+        cbRubro.setValue(null);
+
+        txtRut.clear();
+        txtDV.clear();
+        txtNombre.clear();
+        txtApellido.clear();
+        txtTel.clear();
+        txtPatente.clear();
+        txtMarca.clear();
+        txtModelo.clear();
+        txtAnio.clear();
+        txtPuertas.clear();
+        txtEjes.clear();
+        txtCC.clear();
+
+        chkEquipaje.setSelected(false);
+        chkRemolque.setSelected(false);
+        chkTag.setSelected(false);
+
+        tabla.getSelectionModel().clearSelection();
     }
 
 }

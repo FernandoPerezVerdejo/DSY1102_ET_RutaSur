@@ -4,13 +4,13 @@ public class Moto extends Vehiculo{
     private boolean tiene_Equpaje;
     private int cilindros;
 
-    public Moto(String marca, String modelo, int anio, String patente, boolean tiene_Equpaje, int cilindros) {
-        super(marca, modelo, anio, patente);
+    public Moto(String marca, String modelo, int anio, String patente, Conductor conductor, boolean tiene_Equpaje, int cilindros) {
+        super(marca, modelo, anio, patente, conductor);
         this.tiene_Equpaje = tiene_Equpaje;
         this.cilindros = cilindros;
     }
 
-    public Moto(int id, String marca, String modelo, int anio,String patente, boolean tiene_Equpaje, int cilindros) {
+    public Moto(int id, String marca, String modelo, int anio, String patente, boolean tiene_Equpaje, int cilindros) {
         super(id, marca, modelo, anio, patente);
         this.tiene_Equpaje = tiene_Equpaje;
         this.cilindros = cilindros;

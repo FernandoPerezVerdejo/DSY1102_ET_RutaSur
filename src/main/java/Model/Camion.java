@@ -4,14 +4,8 @@ public class Camion extends Vehiculo{
     private int cantidad_Ejes;
     private String rubro;
 
-    public Camion(String marca, String modelo, int anio, String patente, int cantidad_Ejes, String rubro) {
-        super(marca, modelo, anio, patente);
-        this.cantidad_Ejes = cantidad_Ejes;
-        this.rubro = rubro;
-    }
-
-    public Camion(int id, String marca, String modelo, int anio, String patente, int cantidad_Ejes, String rubro) {
-        super(id, marca, modelo, anio, patente);
+    public Camion(String marca, String modelo, int anio, String patente, Conductor conductor, int cantidad_Ejes, String rubro) {
+        super(marca, modelo, anio, patente, conductor);
         this.cantidad_Ejes = cantidad_Ejes;
         this.rubro = rubro;
     }
