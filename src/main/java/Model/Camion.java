@@ -10,6 +10,12 @@ public class Camion extends Vehiculo{
         this.rubro = rubro;
     }
 
+    public Camion(int id, String marca, String modelo, int anio, String patente, int cantidad_Ejes, String rubro) {
+        super(id, marca, modelo, anio, patente);
+        this.cantidad_Ejes = cantidad_Ejes;
+        this.rubro = rubro;
+    }
+
     public int getCantidad_Ejes() {
         return cantidad_Ejes;
     }

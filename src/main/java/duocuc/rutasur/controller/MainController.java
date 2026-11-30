@@ -9,6 +9,7 @@ import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
+import javafx.scene.layout.GridPane;
 
 public class MainController {
     private final VehiculosRepository repo = new VehiculosRepository();
@@ -30,6 +31,11 @@ public class MainController {
     @FXML private TextField txtCC;
     @FXML private CheckBox chkEquipaje;
     @FXML private CheckBox chkTag;
+
+    @FXML private GridPane gridConductor;
+    @FXML private GridPane gridAuto;
+    @FXML private GridPane gridCamion;
+    @FXML private GridPane gridMoto;
 
     @FXML private TableView<Vehiculo> tabla;
     @FXML private TableColumn<Vehiculo,Integer> colId;
@@ -59,17 +65,19 @@ public class MainController {
         colTag.setCellValueFactory(v -> new SimpleStringProperty(v.getValue().tieneTag() ? "Si":"No"));
 
         limpiar();
-        //cargarTabla();
+        //cargarTabla(); aqui va el metodo para cargar la tabla, aún no está
 
     }
 
     @FXML private void limpiar(){
+        //limpiar los combobox
         cbTipo.setDisable(false);
         cbTipo.setValue(null);
 
         cbRubro.setDisable(false);
         cbRubro.setValue(null);
 
+        //limpiar los textfield
         txtRut.clear();
         txtDV.clear();
         txtNombre.clear();
@@ -83,11 +91,38 @@ public class MainController {
         txtEjes.clear();
         txtCC.clear();
 
+        //limpiar los checkbox
         chkEquipaje.setSelected(false);
         chkRemolque.setSelected(false);
         chkTag.setSelected(false);
 
+        //limpiar la selección de la tabla
         tabla.getSelectionModel().clearSelection();
+
+        //aquí va el metodo para actualizar el ComboBox principal
+        actualizarCmbTipo();
+    }
+
+    @FXML private void actualizarCmbTipo(){
+        String tipo = cbTipo.getValue();
+
+        //bloquear todos los grid
+        gridAuto.setDisable(true);
+        gridMoto.setDisable(true);
+        gridCamion.setDisable(true);
+
+        if (tipo == null){
+            return; //evitar error
+        }
+
+        if (tipo.equals("Auto")){
+            gridAuto.setDisable(false);
+        } else if (tipo.equals("Moto")) {
+            gridMoto.setDisable(false);
+        }else if (tipo.equals("Camión")){
+            gridCamion.setDisable(false);
+        }
+
     }
 
 }
