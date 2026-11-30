@@ -1,6 +1,6 @@
 package duocuc.rutasur.controller;
 
-import Model.Vehiculo;
+import Model.*;
 import duocuc.rutasur.repository.VehiculosRepository;
 import javafx.beans.property.SimpleBooleanProperty;
 import javafx.beans.property.SimpleIntegerProperty;
@@ -67,6 +67,80 @@ public class MainController {
         limpiar();
         //cargarTabla(); aqui va el metodo para cargar la tabla, aún no está
 
+    }
+
+    @FXML private void registrar(){
+        try{
+            String tipo = cbTipo.getValue();
+            if (tipo == null){
+                mostrarMensaje("Debe elegir un tipo de vehículo",true);
+                return; //evitar error
+            }
+
+            //crear el conductor desde el formulario
+            int rut = Integer.parseInt(txtRut.getText().trim());
+            int telefono = Integer.parseInt(txtTel.getText().trim());
+            Conductor conductor = new Conductor(
+                    rut,
+                    txtDV.getText().trim(),
+                    txtNombre.getText().trim(),
+                    txtApellido.getText().trim(),
+                    telefono
+            );
+            //System.out.println(conductor);
+
+            //crear el vehiculo desde el formulario
+            String patente = txtPatente.getText().trim();
+            String marca = txtMarca.getText();
+            String modelo = txtModelo.getText();
+            int anio = Integer.parseInt(txtAnio.getText().trim());
+
+            //falta validar la patente por tipos
+
+            if (tipo.equals("Auto")){
+                int puertas = Integer.parseInt(txtPuertas.getText().trim());
+                boolean remolque = chkRemolque.isSelected();
+                Vehiculo vehiculo = new Auto(marca,modelo,anio,patente,conductor,puertas,remolque);
+                vehiculo.activarTag(chkTag.isSelected());
+                System.out.println(vehiculo);
+                //repo.guardar(); guardar en la Base de datos
+
+            } else if (tipo.equals("Moto")) {
+                boolean equipaje = chkEquipaje.isSelected();
+                int cc = Integer.parseInt(txtCC.getText().trim());
+                Vehiculo vehiculo = new Moto(marca,modelo,anio,patente,conductor,equipaje,cc);
+                vehiculo.activarTag(chkTag.isSelected());
+                System.out.println(vehiculo);
+                //repo.guardar(); guardar en la Base de datos
+
+            }else if (tipo.equals("Camión")){
+                int ejes = Integer.parseInt(txtEjes.getText().trim());
+                String rubro = cbRubro.getValue();
+                Vehiculo vehiculo = new Camion(marca,modelo,anio,patente,conductor,ejes,rubro);
+                vehiculo.activarTag(chkTag.isSelected());
+                System.out.println(vehiculo);
+                //repo.guardar(); guardar en la Base de datos
+
+            }else {
+                throw new IllegalArgumentException("Tipo de vehículo no válido");
+            }
+
+            limpiar(); //limpiar el formulario
+            mostrarMensaje("Vehículo registrado correctamente.",false);
+
+
+        } catch (NumberFormatException e){ // Primer catch por si falla los parseos
+            mostrarMensaje("Rut, Télefono, Año Fabricación, Puertas, Ejes y CAC deben ser números enteros.",true);
+        } catch (IllegalArgumentException e){ //Segundo catch para las validaciones de los textfields
+            mostrarMensaje(e.getMessage(),true);
+        }
+    }
+
+    @FXML private void mostrarMensaje(String mensaje,boolean esError){
+        if (lblMensaje != null){
+            lblMensaje.setText(mensaje);
+            lblMensaje.setStyle(esError ? "-fx-text-fill:red":"-fx-text-fill:green");
+        }
     }
 
     @FXML private void limpiar(){

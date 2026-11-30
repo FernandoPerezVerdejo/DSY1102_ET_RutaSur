@@ -21,7 +21,7 @@ public class Conductor {
 
     public void setRut(int rut) {
         if (String.valueOf(rut).length() != 8) {
-            throw new IllegalArgumentException("El RUT debe tener 8 dígitos (sin puntos ni guion).");
+            throw new IllegalArgumentException("El RUT debe tener 8 dígitos (sin puntos, sin DV y sin guión).");
         }
         this.rut = rut;
     }
@@ -32,7 +32,7 @@ public class Conductor {
 
     public void setDv(String dv) {
         if (dv == null || dv.trim().length() != 1) {
-            throw new IllegalArgumentException("El dígito verificador debe ser de 1 carácter.");
+            throw new IllegalArgumentException("El dígito verificador debe ser de 1 carácter o número.");
         }
         this.dv = dv.trim().toUpperCase();
     }

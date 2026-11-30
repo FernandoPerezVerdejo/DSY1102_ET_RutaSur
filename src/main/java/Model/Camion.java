@@ -33,7 +33,11 @@ public class Camion extends Vehiculo{
     }
 
     public void setRubro(String rubro) {
-        this.rubro = rubro;
+        if (rubro == null){
+            throw new IllegalArgumentException("Elija el tipo de rubro");
+        }else {
+            this.rubro = rubro;
+        }
     }
 
     @Override
