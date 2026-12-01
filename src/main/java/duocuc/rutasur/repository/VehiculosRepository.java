@@ -3,12 +3,58 @@ package duocuc.rutasur.repository;
 import Model.*;
 import duocuc.rutasur.conexion.ConexionBD;
 
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.SQLException;
-import java.sql.Types;
+import java.sql.*;
+import java.util.ArrayList;
+import java.util.List;
 
 public class VehiculosRepository {
+
+    public List<Vehiculo> obtenerDatos() throws  SQLException{
+        List<Vehiculo> vehiculos = new ArrayList<>();
+
+        String sql = "SELECT * FROM vehiculo";
+
+        try (Connection conexion = ConexionBD.getConnection();
+            Statement sentencia = conexion.createStatement();
+            ResultSet resultado = sentencia.executeQuery(sql)){
+
+            while (resultado.next()){
+                int id = resultado.getInt("id");
+                String patente = resultado.getString("patente");
+                String marca = resultado.getString("marca");
+                String modelo = resultado.getString("modelo");
+                int anio = resultado.getInt("anio");
+                boolean tag = resultado.getBoolean("tag");
+
+                if (resultado.getInt("id_tipo") == 1 ){
+
+                    int cantidadPuertas = resultado.getInt("cantidad_puertas");
+                    boolean tieneRemolque = resultado.getBoolean("tiene_remolque");
+                    Auto auto = new Auto (id,marca,modelo,anio,patente,cantidadPuertas,tieneRemolque);
+                    auto.activarTag(tag);
+                    vehiculos.add(auto);
+
+                } else if (resultado.getInt("id_tipo") == 2 ) {
+                    boolean tieneEquipaje = resultado.getBoolean("tiene_equipaje");
+                    int cc = resultado.getInt("cilindros");
+
+                    Moto moto = new Moto(id,marca,modelo,anio,patente,tieneEquipaje,cc);
+                    moto.activarTag(tag);
+                    vehiculos.add(moto);
+
+                } else if (resultado.getInt("id_tipo") == 2 ) {
+                    int cantidadEjes = resultado.getInt("cantidad_ejes");
+                    String rubro = resultado.getString("rubro");
+
+                    Camion camion = new Camion(id,marca,modelo,anio,patente,cantidadEjes,rubro);
+                    camion.activarTag(tag);
+                    vehiculos.add(camion);
+
+                }
+            }
+        }
+        return vehiculos;
+    }
 
     public void guardar(Conductor conductor, Vehiculo vehiculo) throws SQLException{
 

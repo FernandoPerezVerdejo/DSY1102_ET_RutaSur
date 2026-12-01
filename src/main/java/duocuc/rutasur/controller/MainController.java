@@ -52,6 +52,8 @@ public class MainController {
 
     @FXML private Label lblMensaje;
 
+    private Vehiculo enEdicion;
+
     @FXML private void initialize(){
         cbTipo.setItems(FXCollections.observableArrayList("Moto", "Auto", "Camión"));
         cbRubro.setItems(FXCollections.observableArrayList("Agrícola","Construcción"));
@@ -67,8 +69,16 @@ public class MainController {
         colTag.setCellValueFactory(v -> new SimpleStringProperty(v.getValue().tieneTag() ? "Si":"No"));
 
         limpiar();
-        //cargarTabla(); aqui va el metodo para cargar la tabla, aún no está
+        cargarTabla(); //aqui va el metodo para cargar la tabla
 
+    }
+
+    @FXML private void cargarTabla(){
+        try {
+            tabla.setItems(FXCollections.observableArrayList(repo.obtenerDatos()));
+        } catch (SQLException e){
+            mostrarMensaje("Error al cargar vehículos: "+e.getMessage(),true);
+        }
     }
 
     @FXML private void registrar(){

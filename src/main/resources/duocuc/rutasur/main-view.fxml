@@ -131,7 +131,7 @@
             </GridPane>
             <HBox prefHeight="13.0" prefWidth="340.0" spacing="8">
                 <Button fx:id="btnRegistrar" defaultButton="true" onAction="#registrar" prefWidth="130" text="Registrar" />
-                <Button fx:id="btnCancelar" text="Cancelar edición" />
+                <Button fx:id="btnCancelar" onAction="#limpiar" text="Cancelar edición" />
             </HBox>
         </VBox>
 
