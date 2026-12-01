@@ -56,67 +56,105 @@ public class VehiculosRepository {
         return vehiculos;
     }
 
-    public void guardar(Conductor conductor, Vehiculo vehiculo) throws SQLException{
+    public void guardar(Conductor conductor, Vehiculo vehiculo) throws SQLException {
 
-        String sqlConductor = "INSERT INTO conductor VALUES (?,?,?,?,?)";
+        int idTipo;
+        int limitePorTipo;
+        String nombreTipo;
 
-        String sqlVehiculo = "INSERT into vehiculo "+
-                "(id_tipo,rut_conductor,patente,marca,modelo,anio," +
-                "cantidad_puertas,tiene_remolque,tiene_equipaje,cilindros,"+
-                "cantidad_ejes,rubro,tag)"+
-                "VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)";
+        if (vehiculo instanceof Auto) {
+            idTipo = 1;
+            limitePorTipo = 10;
+            nombreTipo = "autos";
+        } else if (vehiculo instanceof Moto) {
+            idTipo = 2;
+            limitePorTipo = 6;
+            nombreTipo = "motos";
+        } else if (vehiculo instanceof Camion) {
+            idTipo = 3;
+            limitePorTipo = 3;
+            nombreTipo = "camiones";
+        } else {
+            throw new IllegalArgumentException("Tipo de Vehículo no válido");
+        }
 
-        try (Connection conexion = ConexionBD.getConnection()){
-            //Insertar conductor en la base de datos
-            try (PreparedStatement sentenciaConductor = conexion.prepareStatement(sqlConductor)){
+        String sqlContarPorConductor = "SELECT COUNT(*) FROM vehiculo WHERE rut_conductor = ?";
+        String sqlContarPorTipo = "SELECT COUNT(*) FROM vehiculo WHERE id_tipo = ?";
 
-                sentenciaConductor.setInt(1,conductor.getRut());
-                sentenciaConductor.setString(2,conductor.getDv());
-                sentenciaConductor.setString(3,conductor.getNombre());
-                sentenciaConductor.setString(4,conductor.getApellido());
-                sentenciaConductor.setInt(5,conductor.getTelefono());
+        String sqlConductor = "INSERT IGNORE INTO conductor (rut, dv, nombre, apellido, telefono) " +
+                "VALUES (?, ?, ?, ?, ?)";
+
+        String sqlVehiculo = "INSERT INTO vehiculo " +
+                "(id_tipo, rut_conductor, patente, marca, modelo, anio, " +
+                "cantidad_puertas, tiene_remolque, tiene_equipaje, cilindros, " +
+                "cantidad_ejes, rubro, tag) " +
+                "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+
+        try (Connection conexion = ConexionBD.getConnection()) {
+
+            try (PreparedStatement psCountConductor = conexion.prepareStatement(sqlContarPorConductor)) {
+                psCountConductor.setInt(1, conductor.getRut());
+                try (ResultSet rs = psCountConductor.executeQuery()) {
+                    if (rs.next() && rs.getInt(1) >= 3) {
+                        throw new IllegalArgumentException("El conductor con RUT " + conductor.getRut() +
+                                " ya alcanzó el máximo permitido de 3 vehículos.");
+                    }
+                }
+            }
+
+            try (PreparedStatement psCountTipo = conexion.prepareStatement(sqlContarPorTipo)) {
+                psCountTipo.setInt(1, idTipo);
+                try (ResultSet rs = psCountTipo.executeQuery()) {
+                    if (rs.next() && rs.getInt(1) >= limitePorTipo) {
+                        throw new IllegalArgumentException("Se alcanzó el límite máximo de " +
+                                limitePorTipo + " " + nombreTipo + " registrados.");
+                    }
+                }
+            }
+
+            try (PreparedStatement sentenciaConductor = conexion.prepareStatement(sqlConductor)) {
+                sentenciaConductor.setInt(1, conductor.getRut());
+                sentenciaConductor.setString(2, conductor.getDv());
+                sentenciaConductor.setString(3, conductor.getNombre());
+                sentenciaConductor.setString(4, conductor.getApellido());
+                sentenciaConductor.setInt(5, conductor.getTelefono());
 
                 sentenciaConductor.executeUpdate();
+            }
 
-                try (PreparedStatement sentenciaVehiculo = conexion.prepareStatement(sqlVehiculo)) {
-                    //Datos comunes de los vehiculos
-                    sentenciaVehiculo.setInt(2,conductor.getRut());
-                    sentenciaVehiculo.setString(3,vehiculo.getPatente());
-                    sentenciaVehiculo.setString(4,vehiculo.getMarca());
-                    sentenciaVehiculo.setString(5,vehiculo.getModelo());
-                    sentenciaVehiculo.setInt(6,vehiculo.getAnio());
-                    sentenciaVehiculo.setBoolean(13,vehiculo.tieneTag());
+            try (PreparedStatement sentenciaVehiculo = conexion.prepareStatement(sqlVehiculo)) {
+                sentenciaVehiculo.setInt(1, idTipo);
+                sentenciaVehiculo.setInt(2, conductor.getRut());
+                sentenciaVehiculo.setString(3, vehiculo.getPatente());
+                sentenciaVehiculo.setString(4, vehiculo.getMarca());
+                sentenciaVehiculo.setString(5, vehiculo.getModelo());
+                sentenciaVehiculo.setInt(6, vehiculo.getAnio());
+                sentenciaVehiculo.setBoolean(13, vehiculo.tieneTag());
 
-                    if (vehiculo instanceof Auto){
-                        //datos de Auto
-                        sentenciaVehiculo.setInt(1,1);
-                        sentenciaVehiculo.setInt(7,((Auto) vehiculo).getCantidad_Puertas());
-                        sentenciaVehiculo.setBoolean(8,((Auto) vehiculo).isTiene_Remolque());
-                        sentenciaVehiculo.setNull(9, Types.BOOLEAN);
-                        sentenciaVehiculo.setNull(10,Types.INTEGER);
-                        sentenciaVehiculo.setNull(11,Types.INTEGER);
-                        sentenciaVehiculo.setNull(12,Types.VARCHAR);
-                    } else if (vehiculo instanceof Moto) {
-                        sentenciaVehiculo.setInt(1,2);
-                        sentenciaVehiculo.setNull(7,Types.INTEGER);
-                        sentenciaVehiculo.setNull(8,Types.BOOLEAN);
-                        sentenciaVehiculo.setBoolean(9,((Moto) vehiculo).isTiene_Equpaje());
-                        sentenciaVehiculo.setInt(10,((Moto) vehiculo).getCilindros());
-                        sentenciaVehiculo.setNull(11,Types.INTEGER);
-                        sentenciaVehiculo.setNull(12,Types.VARCHAR);
-                    } else if (vehiculo instanceof Camion) {
-                        sentenciaVehiculo.setInt(1,3);
-                        sentenciaVehiculo.setNull(7,Types.INTEGER);
-                        sentenciaVehiculo.setNull(8,Types.BOOLEAN);
-                        sentenciaVehiculo.setNull(9,Types.BOOLEAN);
-                        sentenciaVehiculo.setNull(10,Types.INTEGER);
-                        sentenciaVehiculo.setInt(11,((Camion) vehiculo).getCantidad_Ejes());
-                        sentenciaVehiculo.setString(12, ((Camion) vehiculo).getRubro());
-                    }else {
-                        throw new IllegalArgumentException("Tipo de Vehículo no válido");
-                    }
-                sentenciaVehiculo.executeUpdate();
+                if (vehiculo instanceof Auto) {
+                    sentenciaVehiculo.setInt(7, ((Auto) vehiculo).getCantidad_Puertas());
+                    sentenciaVehiculo.setBoolean(8, ((Auto) vehiculo).isTiene_Remolque());
+                    sentenciaVehiculo.setNull(9, Types.BOOLEAN);
+                    sentenciaVehiculo.setNull(10, Types.INTEGER);
+                    sentenciaVehiculo.setNull(11, Types.INTEGER);
+                    sentenciaVehiculo.setNull(12, Types.VARCHAR);
+                } else if (vehiculo instanceof Moto) {
+                    sentenciaVehiculo.setNull(7, Types.INTEGER);
+                    sentenciaVehiculo.setNull(8, Types.BOOLEAN);
+                    sentenciaVehiculo.setBoolean(9, ((Moto) vehiculo).isTiene_Equpaje());
+                    sentenciaVehiculo.setInt(10, ((Moto) vehiculo).getCilindros());
+                    sentenciaVehiculo.setNull(11, Types.INTEGER);
+                    sentenciaVehiculo.setNull(12, Types.VARCHAR);
+                } else if (vehiculo instanceof Camion) {
+                    sentenciaVehiculo.setNull(7, Types.INTEGER);
+                    sentenciaVehiculo.setNull(8, Types.BOOLEAN);
+                    sentenciaVehiculo.setNull(9, Types.BOOLEAN);
+                    sentenciaVehiculo.setNull(10, Types.INTEGER);
+                    sentenciaVehiculo.setInt(11, ((Camion) vehiculo).getCantidad_Ejes());
+                    sentenciaVehiculo.setString(12, ((Camion) vehiculo).getRubro());
                 }
+
+                sentenciaVehiculo.executeUpdate();
             }
         }
     }
@@ -129,6 +167,62 @@ public class VehiculosRepository {
             PreparedStatement sentencia = conexion.prepareStatement(sql)){
 
             sentencia.setInt(1,id);
+            sentencia.executeUpdate();
+        }
+    }
+
+    public void actualizar(Vehiculo vehiculo) throws SQLException {
+
+        String sqlVehiculo = "UPDATE vehiculo SET " +
+                "patente = ?, marca = ?, modelo = ?, anio = ?, tag = ?, " +
+                "cantidad_puertas = ?, tiene_remolque = ?, tiene_equipaje = ?, " +
+                "cilindros = ?, cantidad_ejes = ?, rubro = ? " +
+                "WHERE id = ?";
+
+        try (Connection cnx = ConexionBD.getConnection();
+             PreparedStatement sentencia = cnx.prepareStatement(sqlVehiculo)) {
+
+            // Atributos de la clase padre Vehiculo
+            sentencia.setString(1, vehiculo.getPatente());
+            sentencia.setString(2, vehiculo.getMarca());
+            sentencia.setString(3, vehiculo.getModelo());
+            sentencia.setInt(4, vehiculo.getAnio());
+            sentencia.setBoolean(5, vehiculo.tieneTag());
+
+            if (vehiculo instanceof Auto) {
+
+                sentencia.setInt(6, ((Auto) vehiculo).getCantidad_Puertas());
+                sentencia.setBoolean(7, ((Auto) vehiculo).isTiene_Remolque() );
+                sentencia.setNull(8, Types.BOOLEAN);
+                sentencia.setNull(9, Types.INTEGER);
+                sentencia.setNull(10, Types.INTEGER);
+                sentencia.setNull(11, Types.VARCHAR);
+
+            } else if (vehiculo instanceof Moto) {
+
+                sentencia.setNull(6, Types.INTEGER);
+                sentencia.setNull(7, Types.BOOLEAN);
+                sentencia.setBoolean(8, ((Moto) vehiculo).isTiene_Equpaje());
+                sentencia.setInt(9, ((Moto) vehiculo).getCilindros());
+                sentencia.setNull(10, Types.INTEGER);
+                sentencia.setNull(11, Types.VARCHAR);
+
+            } else if (vehiculo instanceof Camion) {
+
+                sentencia.setNull(6, Types.INTEGER);
+                sentencia.setNull(7, Types.BOOLEAN);
+                sentencia.setNull(8, Types.BOOLEAN);
+                sentencia.setNull(9, Types.INTEGER);
+                sentencia.setInt(10, ((Camion) vehiculo).getCantidad_Ejes());
+                sentencia.setString(11, ((Camion) vehiculo).getRubro());
+
+            } else {
+                throw new IllegalArgumentException("Tipo de vehículo no válido.");
+            }
+
+            // Id del vehiculo a actualizar
+            sentencia.setInt(12, vehiculo.getId());
+
             sentencia.executeUpdate();
         }
     }

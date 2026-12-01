@@ -169,7 +169,7 @@ public class MainController {
             vehiculo.activarTag(chkTag.isSelected());
 
             // Actualizar a la bd
-            //repo.actualizar(vehiculo);
+            repo.actualizar(vehiculo);
             limpiar();
             cargarTabla();
             mostrarMensaje("Vehículo actualizado correctamente.", false);
@@ -178,7 +178,7 @@ public class MainController {
             mostrarMensaje("Año, Puertas, Ejes y CC deben ser números enteros.", true);
         } catch (IllegalArgumentException e) {
             mostrarMensaje(e.getMessage(), true);
-        //} catch (SQLException e) {
+        } catch (SQLException e) {
             mostrarMensaje("Error al actualizar en la base de datos: " + e.getMessage(), true);
         }
     }

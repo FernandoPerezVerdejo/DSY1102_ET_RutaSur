@@ -21,7 +21,7 @@ CREATE TABLE vehiculo(
     id INT AUTO_INCREMENT PRIMARY KEY,
     id_tipo INT NOT NULL,
     rut_conductor INT NOT NULL,
-    patente VARCHAR(6) NOT NULL,
+    patente VARCHAR(6) UNIQUE NOT NULL,
     marca VARCHAR(20) NOT NULL,
     modelo VARCHAR(20) NOT NULL,
     anio INT NOT NULL,
@@ -50,3 +50,24 @@ INSERT INTO conductor (rut, dv, nombre, apellido, telefono)
     VALUES (15678912, '5', 'Jorge', 'Muñoz', 955443322);
 INSERT INTO conductor (rut, dv, nombre, apellido, telefono)
     VALUES (17321654, '8', 'Valentina', 'Pérez', 977889900);
+
+INSERT INTO vehiculo (id_tipo, rut_conductor, patente, marca, modelo, anio, cantidad_puertas, tiene_remolque, tiene_equipaje, cilindros, cantidad_ejes, rubro, tag)
+VALUES (1, 19845321, 'ABCD12', 'Toyota', 'Corolla', 2021, 4, FALSE, NULL, NULL, NULL, NULL, TRUE);
+
+INSERT INTO vehiculo (id_tipo, rut_conductor, patente, marca, modelo, anio, cantidad_puertas, tiene_remolque, tiene_equipaje, cilindros, cantidad_ejes, rubro, tag)
+VALUES (1, 19845321, 'FGHI34', 'Hyundai', 'Tucson', 2022, 5, TRUE, NULL, NULL, NULL, NULL, TRUE);
+
+INSERT INTO vehiculo (id_tipo, rut_conductor, patente, marca, modelo, anio, cantidad_puertas, tiene_remolque, tiene_equipaje, cilindros, cantidad_ejes, rubro, tag)
+VALUES (1, 20456789, 'JKLM56', 'Mazda', 'CX-5', 2023, 5, FALSE, NULL, NULL, NULL, NULL, FALSE);
+
+INSERT INTO vehiculo (id_tipo, rut_conductor, patente, marca, modelo, anio, cantidad_puertas, tiene_remolque, tiene_equipaje, cilindros, cantidad_ejes, rubro, tag)
+VALUES (2, 20456789, 'XYZ78', 'Yamaha', 'MT-03', 2022, NULL, NULL, TRUE, 321, NULL, NULL, TRUE);
+
+INSERT INTO vehiculo (id_tipo, rut_conductor, patente, marca, modelo, anio, cantidad_puertas, tiene_remolque, tiene_equipaje, cilindros, cantidad_ejes, rubro, tag)
+VALUES (2, 17321654, 'QWE90', 'Honda', 'CB500F', 2020, NULL, NULL, FALSE, 471, NULL, NULL, FALSE);
+
+INSERT INTO vehiculo (id_tipo, rut_conductor, patente, marca, modelo, anio, cantidad_puertas, tiene_remolque, tiene_equipaje, cilindros, cantidad_ejes, rubro, tag)
+VALUES (3, 15678912, 'RT1234', 'Volvo', 'FH16', 2019, NULL, NULL, NULL, NULL, 4, 'Minería', TRUE);
+
+INSERT INTO vehiculo (id_tipo, rut_conductor, patente, marca, modelo, anio, cantidad_puertas, tiene_remolque, tiene_equipaje, cilindros, cantidad_ejes, rubro, tag)
+VALUES (3, 15678912, 'YU5678', 'Scania', 'R450', 2021, NULL, NULL, NULL, NULL, 3, 'Transporte Carga', TRUE);
