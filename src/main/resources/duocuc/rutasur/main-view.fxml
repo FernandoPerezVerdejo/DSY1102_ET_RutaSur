@@ -151,7 +151,7 @@
                 </columns>
             </TableView>
             <HBox prefHeight="0.0" prefWidth="964.0" spacing="8">
-                <Button text="Editar" />
+                <Button onAction="#editar" text="Editar" />
                 <Button onAction="#eliminar" text="Eliminar" />
 
                 <!-- Área de mensajes -->

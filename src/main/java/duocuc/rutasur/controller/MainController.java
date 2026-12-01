@@ -2,8 +2,6 @@ package duocuc.rutasur.controller;
 
 import Model.*;
 import duocuc.rutasur.repository.VehiculosRepository;
-import javafx.beans.property.SimpleBooleanProperty;
-import javafx.beans.property.SimpleIntegerProperty;
 import javafx.beans.property.SimpleObjectProperty;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
@@ -68,6 +66,13 @@ public class MainController {
         colCostoTotal.setCellValueFactory(v -> new SimpleObjectProperty<>(v.getValue().calcularPeaje()));
         colTag.setCellValueFactory(v -> new SimpleStringProperty(v.getValue().tieneTag() ? "Si":"No"));
 
+        tabla.getSelectionModel().selectedItemProperty().addListener((obs, anterior, seleccionado) -> {
+            if (seleccionado != null) {
+                cargarFormulario(seleccionado);
+            }
+        });
+
+
         limpiar();
         cargarTabla(); //aqui va el metodo para cargar la tabla
 
@@ -80,6 +85,104 @@ public class MainController {
             mostrarMensaje("Error al cargar vehículos: "+e.getMessage(),true);
         }
     }
+
+    @FXML private void cargarFormulario(Vehiculo vehiculo) {
+        enEdicion = vehiculo;
+
+        cbTipo.setValue(vehiculo.getTipo());
+        cbTipo.setDisable(true);
+        actualizarCmbTipo();
+
+        // Bloquea los datos del conductor porque el SELECT de la tabla no los trae
+        gridConductor.setDisable(true);
+
+        txtPatente.setText(vehiculo.getPatente());
+        txtMarca.setText(vehiculo.getMarca());
+        txtModelo.setText(vehiculo.getModelo());
+        txtAnio.setText(String.valueOf(vehiculo.getAnio()));
+        chkTag.setSelected(vehiculo.tieneTag());
+
+        if (vehiculo instanceof Auto auto) {
+            txtPuertas.setText(String.valueOf(auto.getCantidad_Puertas()));
+            chkRemolque.setSelected(auto.isTiene_Remolque());
+        } else if (vehiculo instanceof Moto moto) {
+            txtCC.setText(String.valueOf(moto.getCilindros()));
+            chkEquipaje.setSelected(moto.isTiene_Equpaje());
+        } else if (vehiculo instanceof Camion camion) {
+            txtEjes.setText(String.valueOf(camion.getCantidad_Ejes()));
+            cbRubro.setValue(camion.getRubro());
+        }
+    }
+
+
+    @FXML private void editar(){
+        if (enEdicion == null) {
+            mostrarMensaje("Seleccione primero un vehículo de la tabla para editar.", true);
+            return;
+        }
+
+        try {
+            String tipo = cbTipo.getValue();
+            int id = enEdicion.getId();
+
+            // Lee los datos de vehículo
+            String marca = txtMarca.getText();
+            String modelo = txtModelo.getText();
+            int anio = Integer.parseInt(txtAnio.getText().trim());
+
+            // Selecciona la clase
+            Vehiculo vehiculo;
+            if (tipo.equals("Auto")) {
+                String patente = txtPatente.getText().trim();
+                if (String.valueOf(patente).length() != 6){
+                    throw new IllegalArgumentException("La patente debe de ser de largo 6 caracteres");
+                } else if (patente.matches("^[a-zA-Z]{4}\\d{2}$")) {
+                }else{
+                    throw new IllegalArgumentException("Patente no válida, debe contener 4 Letras y 2 Dígitos");
+                }
+                int puertas = Integer.parseInt(txtPuertas.getText().trim());
+                vehiculo = new Auto(id, marca, modelo, anio, patente, puertas, chkRemolque.isSelected());
+            } else if (tipo.equals("Moto")) {
+                String patente = txtPatente.getText().trim();
+                if (String.valueOf(patente).length() != 5){
+                    throw new IllegalArgumentException("La patente debe de ser de largo 5 caracteres");
+                } else if (patente.matches("^[a-zA-Z]{3}\\d{2}$")) {
+                }else{
+                    throw new IllegalArgumentException("Patente no válida,debe contener 3 Letras y 2 Dígitos");
+                }
+                int cc = Integer.parseInt(txtCC.getText().trim());
+                vehiculo = new Moto(id, marca, modelo, anio, patente, chkEquipaje.isSelected(), cc);
+            } else if (tipo.equals("Camión")) {
+                String patente = txtPatente.getText().trim();
+                if (String.valueOf(patente).length() != 6){
+                    throw new IllegalArgumentException("La patente debe de ser de largo 6 caracteres");
+                } else if (patente.matches("^[a-zA-Z]{2}\\d{4}$")) {
+                }else{
+                    throw new IllegalArgumentException("Patente no válida, debe contener 2 Letras y 4 Dígitos");
+                }
+                int ejes = Integer.parseInt(txtEjes.getText().trim());
+                vehiculo = new Camion(id, marca, modelo, anio, patente, ejes, cbRubro.getValue());
+            } else {
+                throw new IllegalArgumentException("Tipo de vehículo no válido.");
+            }
+
+            vehiculo.activarTag(chkTag.isSelected());
+
+            // Actualizar a la bd
+            //repo.actualizar(vehiculo);
+            limpiar();
+            cargarTabla();
+            mostrarMensaje("Vehículo actualizado correctamente.", false);
+
+        } catch (NumberFormatException e) {
+            mostrarMensaje("Año, Puertas, Ejes y CC deben ser números enteros.", true);
+        } catch (IllegalArgumentException e) {
+            mostrarMensaje(e.getMessage(), true);
+        //} catch (SQLException e) {
+            mostrarMensaje("Error al actualizar en la base de datos: " + e.getMessage(), true);
+        }
+    }
+
 
     @FXML private void cancelar(){
         limpiar();
@@ -126,14 +229,18 @@ public class MainController {
             //System.out.println(conductor);
 
             //crear el vehiculo desde el formulario
-            String patente = txtPatente.getText().trim();
             String marca = txtMarca.getText();
             String modelo = txtModelo.getText();
             int anio = Integer.parseInt(txtAnio.getText().trim());
 
-            //falta validar la patente por tipos
-
             if (tipo.equals("Auto")){
+                String patente = txtPatente.getText().trim();
+                if (String.valueOf(patente).length() != 6){
+                    throw new IllegalArgumentException("La patente debe de ser de largo 6 caracteres");
+                } else if (patente.matches("^[a-zA-Z]{4}\\d{2}$")) {
+                }else{
+                    throw new IllegalArgumentException("Patente no válida, debe contener 4 Letras y 2 Dígitos");
+                }
                 int puertas = Integer.parseInt(txtPuertas.getText().trim());
                 boolean remolque = chkRemolque.isSelected();
                 Vehiculo vehiculo = new Auto(marca,modelo,anio,patente,conductor,puertas,remolque);
@@ -142,6 +249,13 @@ public class MainController {
                 repo.guardar(conductor,vehiculo);
 
             } else if (tipo.equals("Moto")) {
+                String patente = txtPatente.getText().trim();
+                if (String.valueOf(patente).length() != 5){
+                    throw new IllegalArgumentException("La patente debe de ser de largo 5 caracteres");
+                } else if (patente.matches("^[a-zA-Z]{3}\\d{2}$")) {
+                }else{
+                    throw new IllegalArgumentException("Patente no válida,debe contener 3 Letras y 2 Dígitos");
+                }
                 boolean equipaje = chkEquipaje.isSelected();
                 int cc = Integer.parseInt(txtCC.getText().trim());
                 Vehiculo vehiculo = new Moto(marca,modelo,anio,patente,conductor,equipaje,cc);
@@ -150,6 +264,13 @@ public class MainController {
                 repo.guardar(conductor,vehiculo);
 
             }else if (tipo.equals("Camión")){
+                String patente = txtPatente.getText().trim();
+                if (String.valueOf(patente).length() != 6){
+                    throw new IllegalArgumentException("La patente debe de ser de largo 6 caracteres");
+                } else if (patente.matches("^[a-zA-Z]{2}\\d{4}$")) {
+                }else{
+                    throw new IllegalArgumentException("Patente no válida, debe contener 2 Letras y 4 Dígitos");
+                }
                 int ejes = Integer.parseInt(txtEjes.getText().trim());
                 String rubro = cbRubro.getValue();
                 Vehiculo vehiculo = new Camion(marca,modelo,anio,patente,conductor,ejes,rubro);
@@ -189,6 +310,9 @@ public class MainController {
 
         cbRubro.setDisable(false);
         cbRubro.setValue(null);
+
+        gridConductor.setDisable(false);
+        enEdicion = null;
 
         //limpiar los textfield
         txtRut.clear();

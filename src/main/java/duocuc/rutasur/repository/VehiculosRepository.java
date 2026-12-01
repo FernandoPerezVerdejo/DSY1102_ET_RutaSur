@@ -42,7 +42,7 @@ public class VehiculosRepository {
                     moto.activarTag(tag);
                     vehiculos.add(moto);
 
-                } else if (resultado.getInt("id_tipo") == 2 ) {
+                } else if (resultado.getInt("id_tipo") == 3 ) {
                     int cantidadEjes = resultado.getInt("cantidad_ejes");
                     String rubro = resultado.getString("rubro");
 
