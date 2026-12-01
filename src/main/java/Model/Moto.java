@@ -48,12 +48,15 @@ public class Moto extends Vehiculo{
 
     @Override
     public double calcularPeaje(){
-        int total=getCostoBase();
+        double total=getCostoBase();
         if (tiene_Equpaje){
             total+=1100;
         }
         if (cilindros>200){
             total+=800;
+        }
+        if (!tieneTag()){
+            total = total*0.90;
         }
         return total;
     }

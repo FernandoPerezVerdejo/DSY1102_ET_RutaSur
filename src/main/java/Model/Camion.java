@@ -52,12 +52,15 @@ public class Camion extends Vehiculo{
 
     @Override
     public double calcularPeaje(){
-        int total=getCostoBase();
+        double total=getCostoBase();
         total+=(300* cantidad_Ejes);
         if (rubro.equals("Agrícola")){
             total+=1000;
         } else if (rubro.equals("Construcción")){
             total+=2000;
+        }
+        if (!tieneTag()){
+            total = total*0.90;
         }
         return total;
     }

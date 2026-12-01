@@ -120,4 +120,17 @@ public class VehiculosRepository {
             }
         }
     }
+
+    public void eliminar(int id) throws SQLException{
+
+        String sql = "DELETE FROM vehiculo Where id = ?";
+
+        try (Connection conexion = ConexionBD.getConnection();
+            PreparedStatement sentencia = conexion.prepareStatement(sql)){
+
+            sentencia.setInt(1,id);
+            sentencia.executeUpdate();
+        }
+    }
+
 }

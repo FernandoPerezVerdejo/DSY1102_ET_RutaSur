@@ -49,10 +49,13 @@ public class Auto extends Vehiculo {
 
     @Override
     public double calcularPeaje(){
-        int total=getCostoBase();
+        double total=getCostoBase();
         total+=(100*cantidad_Puertas);
         if (tiene_Remolque){
             total+=1000;
+        }
+        if (!tieneTag()){
+            total = total*0.90;
         }
         return total;
     }

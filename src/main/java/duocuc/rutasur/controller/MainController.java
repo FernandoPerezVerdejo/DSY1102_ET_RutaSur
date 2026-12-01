@@ -81,6 +81,30 @@ public class MainController {
         }
     }
 
+    @FXML private void cancelar(){
+        limpiar();
+        mostrarMensaje("Edición cancelada.",false);
+    }
+
+    @FXML private void eliminar(){
+        Vehiculo seleccionado = tabla.getSelectionModel().getSelectedItem();
+        if (seleccionado == null){
+            mostrarMensaje("Selecciona un vehículo de la tabla para eliminar",true);
+            return;
+        }
+        try {
+            repo.eliminar(seleccionado.getId());
+            cargarTabla();
+            mostrarMensaje("Registro de "+seleccionado.getMarca()+
+                    " "+seleccionado.getModelo()+" "+seleccionado.getPatente()+" Eliminado corretamente.",false);
+        }catch (SQLException e){
+            mostrarMensaje(e.getMessage(),true);
+        }
+        limpiar();
+        cargarTabla();
+    }
+
+
     @FXML private void registrar(){
         try{
             String tipo = cbTipo.getValue();
@@ -138,6 +162,7 @@ public class MainController {
             }
 
             limpiar(); //limpiar el formulario
+            cargarTabla();
             mostrarMensaje("Vehículo registrado correctamente.",false);
 
 
